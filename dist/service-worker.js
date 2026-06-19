@@ -1,11 +1,11 @@
-const CACHE_NAME = 'nom-pwa-v2';
+const CACHE_NAME = 'nom-pwa-v5';
 const APP_SHELL = [
   './',
   './index.html',
   './src/styles.css',
   './src/main.js',
   './manifest.webmanifest',
-  './assets/icon.svg'
+  './assets/nom-logo-light.png'
 ];
 
 self.addEventListener('install', (event) => {

@@ -124,22 +124,11 @@ button, input, select{ font-family: inherit; color: inherit; }
 .brand{
   display:flex;
   align-items:center;
-  gap: 8px;
 }
-.blob-mark{ width: 34px; height: 34px; }
-.blob-mark path:not(.bite):not(.mouth):not(.mouth-sad){ fill: var(--coral); }
-.blob-mark .bite{ fill: var(--bg); }
-.blob-mark .eye{ fill: var(--ink); }
-.blob-mark .eye-sad{ fill: var(--ink); }
-.blob-mark .mouth{ fill:none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
-.blob-mark .mouth-sad{ fill:none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
-
-.brand-name{
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 24px;
-  letter-spacing: 0.2px;
-  color: var(--ink);
+.brand-logo{
+  display:block;
+  width: 118px;
+  height: auto;
 }
 .header-date{
   font-size: 13px;
@@ -597,6 +586,18 @@ body.dark .btn-primary{ color: #2A1B10; }
 .settings-row-sub{ font-size: 12.5px; color: var(--ink-soft); }
 .settings-row .ic-chevron{ color: var(--ink-faint); }
 .settings-row .ic-check-circle{ color: var(--mint); width:22px; height:22px; }
+.settings-row-link{
+  color: inherit;
+  text-decoration: none;
+}
+.settings-row-link:hover,
+.settings-row-link:focus-visible{
+  background: var(--surface-sunken);
+}
+.settings-row-link:focus-visible{
+  outline: 2px solid var(--coral);
+  outline-offset: -2px;
+}
 
 .toggle{
   width: 50px; height: 30px;
@@ -620,13 +621,18 @@ body.dark .btn-primary{ color: #2A1B10; }
 .toggle.on{ background: var(--coral); }
 .toggle.on .toggle-thumb{ transform: translateX(20px); }
 
-.settings-blob-footer{
+.settings-logo-footer{
   text-align:center;
   padding: 30px 0 10px;
   opacity: 0.5;
 }
-.blob-footer{ width: 44px; height:44px; }
-.settings-blob-footer p{
+.footer-logo{
+  display:block;
+  width: 118px;
+  height: auto;
+  margin: 0 auto;
+}
+.settings-logo-footer p{
   font-family: var(--font-display);
   font-size: 13px;
   color: var(--ink-faint);
@@ -986,8 +992,12 @@ body.dark .btn-primary{ color: #2A1B10; }
 }
 .ro-ingredient-list .qty{ color: var(--ink-soft); }
 
-.confirm-blob{ display:flex; justify-content:center; margin: 6px 0 10px; }
-.confirm-blob .blob-mark{ width: 64px; height:64px; }
+.confirm-logo-wrap{ display:flex; justify-content:center; margin: 6px 0 10px; }
+.confirm-logo{
+  display:block;
+  width: 128px;
+  height: auto;
+}
 .confirm-title{
   font-family: var(--font-display);
   font-size: 19px;
@@ -1115,13 +1125,8 @@ body.dark .btn-primary{ color: #2A1B10; }
     gap: 10px;
   }
 
-  .blob-mark{
-    width: 40px;
-    height: 40px;
-  }
-
-  .brand-name{
-    font-size: 29px;
+  .brand-logo{
+    width: 136px;
   }
 
   .header-right{
@@ -1326,9 +1331,13 @@ body.dark .btn-primary{ color: #2A1B10; }
     box-shadow: var(--shadow-card);
   }
 
-  .settings-blob-footer{
+  .settings-logo-footer{
     text-align: left;
     padding-left: 6px;
+  }
+
+  .footer-logo{
+    margin: 0;
   }
 
   .modal-overlay{

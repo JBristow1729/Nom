@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#FF8A5B">
 <meta name="description" content="Nom is a cute local-first meal planner and shopping list app.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="icon" href="assets/nom-logo-light.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/nom-logo-light.png">
 <title>Nom — meal planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,14 +21,7 @@
   <!-- ============ HEADER ============ -->
   <header class="app-header">
     <div class="brand">
-      <svg class="blob-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M24 6c10 0 18 7.5 18 17 0 4-1.2 7-3.6 9.4-1 1-1.4 2-.8 3.3.5 1 .2 2.1-1 2.4-2.6.7-4.4-1-5.6-2.8-1-1.5-2.6-1.7-4.2-1.1-2.6 1-5.8 1-8.4-.2-1.6-.7-3.1-.4-4 1-1.2 1.9-3 3.6-5.7 2.9-1.2-.3-1.5-1.4-1-2.4.6-1.3.2-2.3-.8-3.3C7.2 30 6 27 6 23 6 13.5 14 6 24 6z"/>
-        <path class="bite" d="M34 14c2.5 1.8 4 4.4 4 7.3 0 2-.7 3.6-2 5-1.3-1-2-2.6-2-4.3 0-3 .8-5.7 0-8z"/>
-        <circle class="eye" cx="19" cy="21" r="2.1"/>
-        <circle class="eye" cx="29" cy="21" r="2.1"/>
-        <path class="mouth" d="M18 28c2.5 2.2 9.5 2.2 12 0" />
-      </svg>
-      <span class="brand-name">Nom</span>
+      <img class="brand-logo" src="assets/nom-logo-light.png" alt="Nom">
     </div>
     <div class="header-right">
       <span class="header-date" id="header-date">Fri, 19 Jun</span>
@@ -233,6 +226,13 @@
       <div class="settings-group">
         <h2 class="settings-group-title">About</h2>
         <div class="settings-card">
+          <a class="settings-row settings-row-link" href="https://buymeacoffee.com/wholegrainstudios" target="_blank" rel="noopener noreferrer">
+            <div class="settings-row-text">
+              <span class="settings-row-label">Buy me a coffee</span>
+              <span class="settings-row-sub">Support Whole Grain Studios</span>
+            </div>
+            <svg class="ic ic-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
           <div class="settings-row">
             <div class="settings-row-text">
               <span class="settings-row-label">Nom</span>
@@ -242,14 +242,8 @@
         </div>
       </div>
 
-      <div class="settings-blob-footer">
-        <svg class="blob-mark blob-footer" viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 6c10 0 18 7.5 18 17 0 4-1.2 7-3.6 9.4-1 1-1.4 2-.8 3.3.5 1 .2 2.1-1 2.4-2.6.7-4.4-1-5.6-2.8-1-1.5-2.6-1.7-4.2-1.1-2.6 1-5.8 1-8.4-.2-1.6-.7-3.1-.4-4 1-1.2 1.9-3 3.6-5.7 2.9-1.2-.3-1.5-1.4-1-2.4.6-1.3.2-2.3-.8-3.3C7.2 30 6 27 6 23 6 13.5 14 6 24 6z"/>
-          <path class="bite" d="M34 14c2.5 1.8 4 4.4 4 7.3 0 2-.7 3.6-2 5-1.3-1-2-2.6-2-4.3 0-3 .8-5.7 0-8z"/>
-          <circle class="eye" cx="19" cy="21" r="2.1"/>
-          <circle class="eye" cx="29" cy="21" r="2.1"/>
-          <path class="mouth" d="M18 28c2.5 2.2 9.5 2.2 12 0" />
-        </svg>
+      <div class="settings-logo-footer">
+        <img class="footer-logo" src="assets/nom-logo-light.png" alt="">
         <p>Nom nom nom.</p>
       </div>
     </section>
@@ -424,7 +418,6 @@
           <option>g</option>
           <option>kg</option>
           <option>ml</option>
-          <option>l</option>
           <option>tbsp</option>
           <option>tsp</option>
           <option>items</option>
@@ -454,13 +447,8 @@
     <div class="modal-sheet modal-sheet-small">
       <div class="modal-handle"></div>
       <div class="modal-body modal-body-center">
-        <div class="confirm-blob">
-          <svg class="blob-mark" viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M24 6c10 0 18 7.5 18 17 0 4-1.2 7-3.6 9.4-1 1-1.4 2-.8 3.3.5 1 .2 2.1-1 2.4-2.6.7-4.4-1-5.6-2.8-1-1.5-2.6-1.7-4.2-1.1-2.6 1-5.8 1-8.4-.2-1.6-.7-3.1-.4-4 1-1.2 1.9-3 3.6-5.7 2.9-1.2-.3-1.5-1.4-1-2.4.6-1.3.2-2.3-.8-3.3C7.2 30 6 27 6 23 6 13.5 14 6 24 6z"/>
-            <circle class="eye eye-sad" cx="19" cy="22" r="2.1"/>
-            <circle class="eye eye-sad" cx="29" cy="22" r="2.1"/>
-            <path class="mouth-sad" d="M18 30c2.5-2.2 9.5-2.2 12 0" />
-          </svg>
+        <div class="confirm-logo-wrap">
+          <img class="confirm-logo" src="assets/nom-logo-light.png" alt="">
         </div>
         <h2 class="confirm-title">Delete this recipe?</h2>
         <p class="confirm-sub">This can't be undone. Any meal plans using it will keep their own copy of the ingredients.</p>
@@ -477,13 +465,8 @@
     <div class="modal-sheet modal-sheet-small">
       <div class="modal-handle"></div>
       <div class="modal-body modal-body-center">
-        <div class="confirm-blob">
-          <svg class="blob-mark" viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M24 6c10 0 18 7.5 18 17 0 4-1.2 7-3.6 9.4-1 1-1.4 2-.8 3.3.5 1 .2 2.1-1 2.4-2.6.7-4.4-1-5.6-2.8-1-1.5-2.6-1.7-4.2-1.1-2.6 1-5.8 1-8.4-.2-1.6-.7-3.1-.4-4 1-1.2 1.9-3 3.6-5.7 2.9-1.2-.3-1.5-1.4-1-2.4.6-1.3.2-2.3-.8-3.3C7.2 30 6 27 6 23 6 13.5 14 6 24 6z"/>
-            <circle class="eye eye-sad" cx="19" cy="22" r="2.1"/>
-            <circle class="eye eye-sad" cx="29" cy="22" r="2.1"/>
-            <path class="mouth-sad" d="M18 30c2.5-2.2 9.5-2.2 12 0" />
-          </svg>
+        <div class="confirm-logo-wrap">
+          <img class="confirm-logo" src="assets/nom-logo-light.png" alt="">
         </div>
         <h2 class="confirm-title">Clear the whole list?</h2>
         <p class="confirm-sub">Every item, ticked or not, will be removed from your shopping list.</p>
@@ -500,14 +483,8 @@
     <div class="modal-sheet modal-sheet-small">
       <div class="modal-handle"></div>
       <div class="modal-body modal-body-center">
-        <div class="confirm-blob">
-          <svg class="blob-mark" viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M24 6c10 0 18 7.5 18 17 0 4-1.2 7-3.6 9.4-1 1-1.4 2-.8 3.3.5 1 .2 2.1-1 2.4-2.6.7-4.4-1-5.6-2.8-1-1.5-2.6-1.7-4.2-1.1-2.6 1-5.8 1-8.4-.2-1.6-.7-3.1-.4-4 1-1.2 1.9-3 3.6-5.7 2.9-1.2-.3-1.5-1.4-1-2.4.6-1.3.2-2.3-.8-3.3C7.2 30 6 27 6 23 6 13.5 14 6 24 6z"/>
-            <path class="bite" d="M34 14c2.5 1.8 4 4.4 4 7.3 0 2-.7 3.6-2 5-1.3-1-2-2.6-2-4.3 0-3 .8-5.7 0-8z"/>
-            <circle class="eye" cx="19" cy="21" r="2.1"/>
-            <circle class="eye" cx="29" cy="21" r="2.1"/>
-            <path class="mouth" d="M18 28c2.5 2.2 9.5 2.2 12 0" />
-          </svg>
+        <div class="confirm-logo-wrap">
+          <img class="confirm-logo" src="assets/nom-logo-light.png" alt="">
         </div>
         <h2 class="confirm-title">Generate shopping list</h2>
         <p class="confirm-sub">You already have items on your list. Add this week's ingredients to them, or start fresh?</p>
@@ -565,7 +542,6 @@
           <div class="qty-row">
             <input type="text" value="1" class="qty-input" inputmode="decimal">
             <select class="unit-select">
-              <option>l</option>
               <option>ml</option>
               <option>items</option>
             </select>

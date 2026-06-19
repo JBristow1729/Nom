@@ -12,8 +12,128 @@
   const CLIENT_COOKIE = 'nom_client_id';
   const CLIENT_COOKIE_MAX_AGE = 60 * 60 * 24 * 730;
   const PROFILE_ENDPOINT = '/.netlify/functions/nom-profile';
-  const UNITS = ['g', 'kg', 'ml', 'l', 'tbsp', 'tsp', 'items', 'tin', 'tins', 'servings'];
+  const UNITS = ['g', 'kg', 'ml', 'tbsp', 'tsp', 'items', 'tins', 'servings'];
   const AISLES = ['Fruit & veg', 'Pantry', 'Free-from', 'Chilled', 'Bakery', 'Frozen', 'Drinks', 'Household'];
+  const DEFAULT_ITEMS = [
+    ['Cherries', 'g', 'Fruit & veg', '🍒'],
+    ['Strawberries', 'g', 'Fruit & veg', '🍓'],
+    ['Blueberries', 'g', 'Fruit & veg', '🫐'],
+    ['Raspberries', 'g', 'Fruit & veg', '🍓'],
+    ['Grapes', 'g', 'Fruit & veg', '🍇'],
+    ['Bananas', 'items', 'Fruit & veg', '🍌'],
+    ['Apples', 'items', 'Fruit & veg', '🍎'],
+    ['Pineapple', 'items', 'Fruit & veg', '🍍'],
+    ['Pears', 'items', 'Fruit & veg', '🍐'],
+    ['Oranges', 'items', 'Fruit & veg', '🍊'],
+    ['Kiwi', 'items', 'Fruit & veg', '🥝'],
+    ['Watermelon', 'items', 'Fruit & veg', '🍉'],
+    ['Peaches', 'items', 'Fruit & veg', '🍑'],
+    ['Nectarines', 'items', 'Fruit & veg', '🍑'],
+    ['Dates', 'g', 'Fruit & veg', '🌴'],
+    ['Lemons', 'items', 'Fruit & veg', '🍋'],
+    ['Lime', 'items', 'Fruit & veg', '🍋'],
+    ['Plums', 'g', 'Fruit & veg', '🟣'],
+    ['Mango', 'items', 'Fruit & veg', '🥭'],
+    ['Melon', 'items', 'Fruit & veg', '🍈'],
+    ['Pomegranate', 'items', 'Fruit & veg', '🔴'],
+    ['Spinach', 'g', 'Fruit & veg', '🥬'],
+    ['Bell Peppers', 'items', 'Fruit & veg', '🫑'],
+    ['Broccoli', 'g', 'Fruit & veg', '🥦'],
+    ['Courgette', 'items', 'Fruit & veg', '🥒'],
+    ['Mushrooms', 'g', 'Fruit & veg', '🍄'],
+    ['Cucumber', 'items', 'Fruit & veg', '🥒'],
+    ['Chillies', 'items', 'Fruit & veg', '🌶️'],
+    ['Potatoes', 'g', 'Fruit & veg', '🥔'],
+    ['Sweet Potatoes', 'g', 'Fruit & veg', '🍠'],
+    ['Onions', 'items', 'Fruit & veg', '🧅'],
+    ['Garlic', 'items', 'Fruit & veg', '🧄'],
+    ['Ginger', 'g', 'Fruit & veg', '🫚'],
+    ['Salad Leaves', 'g', 'Fruit & veg', '🥗'],
+    ['Avocado', 'items', 'Fruit & veg', '🥑'],
+    ['Green Beans', 'g', 'Fruit & veg', '🫛'],
+    ['Cauliflower', 'g', 'Fruit & veg', '🥦'],
+    ['Spring Onions', 'g', 'Fruit & veg', '🧅'],
+    ['Tomatoes', 'g', 'Fruit & veg', '🍅'],
+    ['Carrot', 'g', 'Fruit & veg', '🥕'],
+    ['Fresh Parsley', 'g', 'Fruit & veg', '🌿'],
+    ['Fresh Dill', 'g', 'Fruit & veg', '🌿'],
+    ['Fresh Basil', 'g', 'Fruit & veg', '🌿'],
+    ['Fresh Coriander', 'g', 'Fruit & veg', '🌿'],
+    ['Aubergine', 'items', 'Fruit & veg', '🍆'],
+    ['Cabbage', 'items', 'Fruit & veg', '🥬'],
+    ['Kale', 'g', 'Fruit & veg', '🥬'],
+    ['Leeks', 'items', 'Fruit & veg', '🧅'],
+    ['Celery', 'g', 'Fruit & veg', '🥬'],
+    ['Beetroot', 'g', 'Fruit & veg', '🟣'],
+    ['Butternut Squash', 'items', 'Fruit & veg', '🎃'],
+    ['Peas', 'g', 'Frozen', '🟢'],
+    ['Sweetcorn', 'g', 'Frozen', '🌽'],
+    ['Frozen Mixed Berries', 'g', 'Frozen', '🫐'],
+    ['Frozen Spinach', 'g', 'Frozen', '🥬'],
+    ['Frozen Broccoli', 'g', 'Frozen', '🥦'],
+    ['Frozen Chips', 'g', 'Frozen', '🍟'],
+    ['Chickpeas', 'tins', 'Pantry', '🫘'],
+    ['Dry Chickpeas', 'g', 'Pantry', '🫘'],
+    ['Red Lentils', 'tins', 'Pantry', '🍲'],
+    ['Dry Red Lentils', 'g', 'Pantry', '🍲'],
+    ['Green Lentils', 'tins', 'Pantry', '🍲'],
+    ['Dry Green Lentils', 'g', 'Pantry', '🍲'],
+    ['Kidney Beans', 'tins', 'Pantry', '🫘'],
+    ['Black Beans', 'tins', 'Pantry', '🫘'],
+    ['Butter Beans', 'tins', 'Pantry', '🫘'],
+    ['Baked Beans', 'tins', 'Pantry', '🫘'],
+    ['Coconut Milk', 'tins', 'Pantry', '🥥'],
+    ['Chopped Tomatoes', 'tins', 'Pantry', '🍅'],
+    ['Tomato Puree', 'g', 'Pantry', '🍅'],
+    ['Passata', 'g', 'Pantry', '🍅'],
+    ['Pasta', 'g', 'Pantry', '🍝'],
+    ['Rice', 'g', 'Pantry', '🍚'],
+    ['Noodles', 'g', 'Pantry', '🍜'],
+    ['Couscous', 'g', 'Pantry', '🌾'],
+    ['Quinoa', 'g', 'Pantry', '🌾'],
+    ['Oats', 'g', 'Pantry', '🥣'],
+    ['Flour', 'g', 'Pantry', '🌾'],
+    ['Sugar', 'g', 'Pantry', '🧂'],
+    ['Peanut Butter', 'g', 'Pantry', '🥜'],
+    ['Tahini', 'g', 'Pantry', '🌰'],
+    ['Jam', 'g', 'Pantry', '🍓'],
+    ['Yeast Extract', 'g', 'Pantry', '🫙'],
+    ['Olive Oil', 'ml', 'Pantry', '🫒'],
+    ['Vegetable Oil', 'ml', 'Pantry', '🛢️'],
+    ['Soy Sauce', 'ml', 'Pantry', '🧂'],
+    ['Vinegar', 'ml', 'Pantry', '🧴'],
+    ['Vegetable Stock Cubes', 'items', 'Pantry', '🧊'],
+    ['Nutritional Yeast', 'g', 'Pantry', '🧀'],
+    ['Curry Powder', 'g', 'Pantry', '🍛'],
+    ['Cumin', 'g', 'Pantry', '🧂'],
+    ['Paprika', 'g', 'Pantry', '🌶️'],
+    ['Turmeric', 'g', 'Pantry', '🟡'],
+    ['Cinnamon', 'g', 'Pantry', '🧂'],
+    ['Salt', 'g', 'Pantry', '🧂'],
+    ['Black Pepper', 'g', 'Pantry', '⚫'],
+    ['Firm Tofu', 'g', 'Chilled', '◻️'],
+    ['Silken Tofu', 'g', 'Free-from', '◻️'],
+    ['Seitan', 'g', 'Chilled', '🌾'],
+    ['Tempeh', 'g', 'Chilled', '🫘'],
+    ['Plant-Based Yoghurt', 'g', 'Free-from', '🥣'],
+    ['Plant-Based Cheese', 'g', 'Free-from', '🧀'],
+    ['Plant-Based Mince', 'g', 'Chilled', '🍽️'],
+    ['Oat Milk', 'ml', 'Free-from', '🥛'],
+    ['Soy Milk', 'ml', 'Free-from', '🥛'],
+    ['Almond Milk', 'ml', 'Free-from', '🥛'],
+    ['Bread', 'items', 'Bakery', '🍞'],
+    ['Pitta', 'items', 'Bakery', '🫓'],
+    ['Wraps', 'items', 'Bakery', '🌯'],
+    ['Bagels', 'items', 'Bakery', '🥯'],
+    ['Crumpets', 'items', 'Bakery', '🥞'],
+    ['Tortilla Chips', 'g', 'Pantry', '🔺'],
+    ['Crackers', 'g', 'Pantry', '🍘'],
+    ['Tea Bags', 'items', 'Drinks', '🫖'],
+    ['Coffee', 'g', 'Drinks', '☕'],
+    ['Squash', 'ml', 'Drinks', '🧃'],
+    ['Washing Up Liquid', 'ml', 'Household', '🫧'],
+    ['Kitchen Roll', 'items', 'Household', '🧻']
+  ];
   const EMOJI_CHOICES = ['🍜', '🥪', '🥣', '🥗', '🍲', '🫘', '🍋', '🥜', '🌾', '🥛', '🥬', '🫓', '🥕', '🫐', '🥒', '🍅', '🍎', '🍌', '🥑', '🥦', '🍄', '🧄', '🧅', '🥔', '🍠', '🌶️', '🫑', '🥥', '🍞', '🥖', '🥯', '🧀', '🍚', '🍛', '🍝', '🍽️', '✨'];
   const MEALS = [
     { id: 'breakfast', label: 'Breakfast', addLabel: 'Add to breakfast', icon: 'ic-sun' },
@@ -85,7 +205,7 @@
       theme: 'light',
       linkedAccount: null,
       selectedDay: today,
-      items: [],
+      items: seedDefaultItems(),
       recipes: [],
       plan: emptyPlan(),
       shopping: []
@@ -114,6 +234,7 @@
     }
     state.shopping = state.shopping || [];
     state.items = state.items || [];
+    if (!state.items.length) state.items = seedDefaultItems();
     state.recipes = state.recipes || [];
     if (state.accountLinked && !state.linkedAccount) state.linkedAccount = { email: '' };
     delete state.accountLinked;
@@ -125,6 +246,17 @@
 
   function emptyDayPlan() {
     return Object.fromEntries(MEALS.map((meal) => [meal.id, []]));
+  }
+
+  function seedDefaultItems() {
+    return DEFAULT_ITEMS.map(([name, unit, aisle, emoji], index) => ({
+      id: `item-seed-${normalize(name)}`,
+      name,
+      unit,
+      aisle,
+      emoji,
+      order: index
+    }));
   }
 
   function todayKey() {

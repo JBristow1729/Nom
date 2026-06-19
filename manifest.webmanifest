@@ -10,9 +10,9 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "assets/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "assets/nom-logo-light.png",
+      "sizes": "1045x368",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
