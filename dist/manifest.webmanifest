@@ -1,0 +1,19 @@
+{
+  "name": "Nom Meal Planner",
+  "short_name": "Nom",
+  "description": "A cute local-first vegan meal planner and shopping list.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF8F0",
+  "theme_color": "#FF8A5B",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

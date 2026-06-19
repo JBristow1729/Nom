@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#FF8A5B">
+<meta name="description" content="Nom is a cute local-first meal planner and shopping list app.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<title>Nom — meal planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body class="light">
+
+<div class="phone">
+
+  <!-- ============ HEADER ============ -->
+  <header class="app-header">
+    <div class="brand">
+      <svg class="blob-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 6c10 0 18 7.5 18 17 0 4-1.2 7-3.6 9.4-1 1-1.4 2-.8 3.3.5 1 .2 2.1-1 2.4-2.6.7-4.4-1-5.6-2.8-1-1.5-2.6-1.7-4.2-1.1-2.6 1-5.8 1-8.4-.2-1.6-.7-3.1-.4-4 1-1.2 1.9-3 3.6-5.7 2.9-1.2-.3-1.5-1.4-1-2.4.6-1.3.2-2.3-.8-3.3C7.2 30 6 27 6 23 6 13.5 14 6 24 6z"/>
+        <path class="bite" d="M34 14c2.5 1.8 4 4.4 4 7.3 0 2-.7 3.6-2 5-1.3-1-2-2.6-2-4.3 0-3 .8-5.7 0-8z"/>
+        <circle class="eye" cx="19" cy="21" r="2.1"/>
+        <circle class="eye" cx="29" cy="21" r="2.1"/>
+        <path class="mouth" d="M18 28c2.5 2.2 9.5 2.2 12 0" />
+      </svg>
+      <span class="brand-name">Nom</span>
+    </div>
+    <div class="header-right">
+      <span class="header-date" id="header-date">Fri, 19 Jun</span>
+    </div>
+  </header>
+
+  <!-- ============ MAIN PAGES ============ -->
+  <main class="app-main" id="app-main">
+
+    <!-- ---------- PLANNER ---------- -->
+    <section class="page active" id="page-planner" data-page="planner">
+      <div class="page-head">
+        <h1>Meal planner</h1>
+      </div>
+
+      <div class="day-tabs" role="tablist" aria-label="Day of week">
+        <button class="day-tab" data-day="mon">Mon<span>16</span></button>
+        <button class="day-tab" data-day="tue">Tue<span>17</span></button>
+        <button class="day-tab" data-day="wed">Wed<span>18</span></button>
+        <button class="day-tab active" data-day="thu">Thu<span>19</span></button>
+        <button class="day-tab" data-day="fri">Fri<span>20</span></button>
+        <button class="day-tab" data-day="sat">Sat<span>21</span></button>
+        <button class="day-tab" data-day="sun">Sun<span>22</span></button>
+      </div>
+
+      <div class="meal-sections">
+
+        <div class="meal-section">
+          <div class="meal-section-head">
+            <i class="ic ic-sun"></i>
+            <h2>Breakfast</h2>
+          </div>
+          <div class="meal-items empty">
+            <p class="meal-empty-text">Nothing nommed yet</p>
+          </div>
+          <button class="add-meal-btn" data-open-modal="modal-add-meal">
+            <i class="ic ic-plus"></i> Add to breakfast
+          </button>
+        </div>
+
+        <div class="meal-section">
+          <div class="meal-section-head">
+            <i class="ic ic-lunch"></i>
+            <h2>Lunch</h2>
+          </div>
+          <div class="meal-items empty">
+            <p class="meal-empty-text">Nothing nommed yet</p>
+          </div>
+          <button class="add-meal-btn" data-open-modal="modal-add-meal">
+            <i class="ic ic-plus"></i> Add to lunch
+          </button>
+        </div>
+
+        <div class="meal-section">
+          <div class="meal-section-head">
+            <i class="ic ic-dinner"></i>
+            <h2>Dinner</h2>
+          </div>
+          <div class="meal-items empty">
+            <p class="meal-empty-text">Nothing nommed yet</p>
+          </div>
+          <button class="add-meal-btn" data-open-modal="modal-add-meal">
+            <i class="ic ic-plus"></i> Add to dinner
+          </button>
+        </div>
+
+        <div class="meal-section">
+          <div class="meal-section-head">
+            <i class="ic ic-snack"></i>
+            <h2>Snacks</h2>
+          </div>
+          <div class="meal-items empty">
+            <p class="meal-empty-text">Nothing nommed yet</p>
+          </div>
+          <button class="add-meal-btn" data-open-modal="modal-add-meal">
+            <i class="ic ic-plus"></i> Add a snack
+          </button>
+        </div>
+
+      </div>
+
+      <div class="planner-actions">
+        <button class="btn btn-secondary" data-action="openShare" data-kind="plan">
+          <i class="ic ic-share"></i> Share plan
+        </button>
+        <button class="btn btn-primary" data-action="generateShopping">
+          <i class="ic ic-list"></i> Generate shopping list
+        </button>
+      </div>
+    </section>
+
+    <!-- ---------- RECIPES ---------- -->
+    <section class="page" id="page-recipes" data-page="recipes">
+      <div class="page-head">
+        <h1>Recipes</h1>
+        <button class="btn btn-primary btn-sm" data-open-modal="modal-recipe-edit">
+          <i class="ic ic-plus"></i> Add
+        </button>
+      </div>
+
+      <div class="search-row">
+        <i class="ic ic-search"></i>
+        <input type="text" placeholder="Search recipes…" data-search="recipes">
+      </div>
+
+      <div class="card-grid" id="recipe-grid">
+      
+      </div>
+    </section>
+
+    <!-- ---------- ITEMS ---------- -->
+    <section class="page" id="page-items" data-page="items">
+      <div class="page-head">
+        <h1>Items</h1>
+        <button class="btn btn-primary btn-sm" data-open-modal="modal-item-edit">
+          <i class="ic ic-plus"></i> Add item
+        </button>
+      </div>
+
+      <div class="search-row">
+        <i class="ic ic-search"></i>
+        <input type="text" placeholder="Search items…" data-search="items">
+      </div>
+
+      <div class="chip-row">
+        <button class="chip active">All</button>
+        <button class="chip">Fruit &amp; veg</button>
+        <button class="chip">Pantry</button>
+        <button class="chip">Free-from</button>
+        <button class="chip">Chilled</button>
+      </div>
+
+      <div class="card-grid" id="item-grid">
+      
+      </div>
+    </section>
+
+    <!-- ---------- SHOPPING LIST ---------- -->
+    <section class="page" id="page-shopping" data-page="shopping">
+      <div class="page-head">
+        <h1>Shopping list</h1>
+        <button class="btn btn-primary btn-sm" data-action="openAddShopping">
+          <i class="ic ic-plus"></i> Add
+        </button>
+      </div>
+
+      <div class="shopping-toolbar">
+        <button class="btn btn-secondary btn-sm" data-action="openShare" data-kind="shopping">
+          <i class="ic ic-share"></i> Share
+        </button>
+        <button class="btn btn-ghost btn-sm" data-action="clearShopping">
+          <i class="ic ic-trash"></i> Clear list
+        </button>
+      </div>
+
+      <div id="shopping-list"></div>
+
+    
+    </section>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <section class="page" id="page-settings" data-page="settings">
+      <div class="page-head">
+        <h1>Settings</h1>
+      </div>
+
+      <div class="settings-group">
+        <h2 class="settings-group-title">Account</h2>
+        <div class="settings-card" id="account-card">
+          <div class="settings-row" id="account-row-linked" style="display:none;">
+            <div class="settings-row-text">
+              <span class="settings-row-label">Account linked</span>
+              <span class="settings-row-sub" id="account-email"></span>
+            </div>
+            <i class="ic ic-check-circle"></i>
+          </div>
+          <button class="settings-row settings-row-btn" id="link-account-btn" data-action="linkAccount">
+            <div class="settings-row-text">
+              <span class="settings-row-label">Link account</span>
+              <span class="settings-row-sub">Sync your plans across devices</span>
+            </div>
+            <i class="ic ic-chevron"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h2 class="settings-group-title">Appearance</h2>
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-text">
+              <span class="settings-row-label">Dark mode</span>
+              <span class="settings-row-sub">Easier on the eyes at dinner time</span>
+            </div>
+            <button class="toggle" id="dark-mode-toggle" role="switch" aria-checked="false" aria-label="Toggle dark mode" data-action="toggleDark">
+              <span class="toggle-thumb"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h2 class="settings-group-title">About</h2>
+        <div class="settings-card">
+          <div class="settings-row">
+            <div class="settings-row-text">
+              <span class="settings-row-label">Nom</span>
+              <span class="settings-row-sub">Version 1.0.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-blob-footer">
+        <svg class="blob-mark blob-footer" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 6c10 0 18 7.5 18 17 0 4-1.2 7-3.6 9.4-1 1-1.4 2-.8 3.3.5 1 .2 2.1-1 2.4-2.6.7-4.4-1-5.6-2.8-1-1.5-2.6-1.7-4.2-1.1-2.6 1-5.8 1-8.4-.2-1.6-.7-3.1-.4-4 1-1.2 1.9-3 3.6-5.7 2.9-1.2-.3-1.5-1.4-1-2.4.6-1.3.2-2.3-.8-3.3C7.2 30 6 27 6 23 6 13.5 14 6 24 6z"/>
+          <path class="bite" d="M34 14c2.5 1.8 4 4.4 4 7.3 0 2-.7 3.6-2 5-1.3-1-2-2.6-2-4.3 0-3 .8-5.7 0-8z"/>
+          <circle class="eye" cx="19" cy="21" r="2.1"/>
+          <circle class="eye" cx="29" cy="21" r="2.1"/>
+          <path class="mouth" d="M18 28c2.5 2.2 9.5 2.2 12 0" />
+        </svg>
+        <p>Nom nom nom.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-btn active" data-page="planner">
+      <i class="ic ic-calendar"></i>
+      <span>Planner</span>
+    </button>
+    <button class="nav-btn" data-page="recipes">
+      <i class="ic ic-book"></i>
+      <span>Recipes</span>
+    </button>
+    <button class="nav-btn" data-page="items">
+      <i class="ic ic-carrot"></i>
+      <span>Items</span>
+    </button>
+    <button class="nav-btn" data-page="shopping">
+      <i class="ic ic-bag"></i>
+      <span>List</span>
+    </button>
+    <button class="nav-btn" data-page="settings">
+      <i class="ic ic-gear"></i>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- ============ MODALS (overlay templates, hidden) ============ -->
+<!-- ============================================================ -->
+<div class="modal-layer" id="modal-layer">
+
+  <!-- Add meal to slot -->
+  <div class="modal-overlay" id="modal-add-meal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2>Add to lunch</h2>
+        <button class="modal-close" data-close-modal><i class="ic ic-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Search recipes &amp; items</label>
+        <div class="search-row">
+          <i class="ic ic-search"></i>
+          <input type="text" placeholder="Search by name">
+        </div>
+        <div class="pick-list"></div>
+        <div class="servings-field">
+          <label class="field-label">Servings</label>
+          <div class="stepper">
+            <button class="stepper-btn" aria-label="Decrease">–</button>
+            <input type="text" value="2.5" inputmode="decimal">
+            <button class="stepper-btn" aria-label="Increase">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" data-close-modal>Add to lunch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Read-only meal view (from planner) -->
+  <div class="modal-overlay" id="modal-meal-view">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2>Meal</h2>
+        <button class="modal-close" data-close-modal><i class="ic ic-x"></i></button>
+      </div>
+      <div class="modal-body"></div>
+      <div class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Recipe editor (add / edit) -->
+  <div class="modal-overlay" id="modal-recipe-edit">
+    <div class="modal-sheet modal-sheet-tall">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2>New recipe</h2>
+        <button class="modal-close" data-close-modal><i class="ic ic-x"></i></button>
+      </div>
+      <div class="modal-body">
+
+        <label class="field-label" for="recipe-title">Title</label>
+        <input type="text" id="recipe-title" class="text-field" placeholder="Recipe name">
+
+        <label class="field-label">Servings</label>
+        <div class="stepper">
+          <button class="stepper-btn" aria-label="Decrease">–</button>
+          <input type="text" value="2" inputmode="decimal">
+          <button class="stepper-btn" aria-label="Increase">+</button>
+        </div>
+
+        <label class="field-label">Ingredients</label>
+        <div class="ingredient-list"></div>
+
+        <button class="add-ingredient-btn" data-open-modal="modal-pick-ingredient">
+          <i class="ic ic-plus"></i> Add ingredient
+        </button>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" data-close-modal>Save recipe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pick / fuzzy-match ingredient -->
+  <div class="modal-overlay" id="modal-pick-ingredient">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2>Add ingredient</h2>
+        <button class="modal-close" data-close-modal><i class="ic ic-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Item or recipe name</label>
+        <div class="search-row">
+          <i class="ic ic-search"></i>
+          <input type="text">
+        </div>
+
+        <p class="no-match-text"></p>
+
+        <p class="field-label" style="margin-top:18px;">Closest matches</p>
+        <div class="pick-list"></div>
+
+        <div class="servings-field">
+          <label class="field-label">Quantity</label>
+          <div class="qty-row">
+            <input type="text" value="10" class="qty-input" inputmode="decimal">
+            <select class="unit-select">
+              <option>g</option>
+              <option>ml</option>
+              <option selected>items</option>
+              <option>tbsp</option>
+              <option>tsp</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" data-close-modal>Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item editor (add / edit) -->
+  <div class="modal-overlay" id="modal-item-edit">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2>New item</h2>
+        <button class="modal-close" data-close-modal><i class="ic ic-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="item-name">Name</label>
+        <input type="text" id="item-name" class="text-field" placeholder="Item name">
+
+        <label class="field-label" for="item-units">Units</label>
+        <select id="item-units" class="select-field">
+          <option>g</option>
+          <option>kg</option>
+          <option>ml</option>
+          <option>l</option>
+          <option>tbsp</option>
+          <option>tsp</option>
+          <option>items</option>
+        </select>
+
+        <label class="field-label" for="item-aisle">Aisle</label>
+        <select id="item-aisle" class="select-field">
+          <option>Fruit &amp; veg</option>
+          <option>Pantry</option>
+          <option>Free-from</option>
+          <option>Chilled</option>
+          <option>Bakery</option>
+          <option>Frozen</option>
+          <option>Drinks</option>
+          <option>Household</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" data-close-modal>Save item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm delete -->
+  <div class="modal-overlay" id="modal-confirm-delete">
+    <div class="modal-sheet modal-sheet-small">
+      <div class="modal-handle"></div>
+      <div class="modal-body modal-body-center">
+        <div class="confirm-blob">
+          <svg class="blob-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 6c10 0 18 7.5 18 17 0 4-1.2 7-3.6 9.4-1 1-1.4 2-.8 3.3.5 1 .2 2.1-1 2.4-2.6.7-4.4-1-5.6-2.8-1-1.5-2.6-1.7-4.2-1.1-2.6 1-5.8 1-8.4-.2-1.6-.7-3.1-.4-4 1-1.2 1.9-3 3.6-5.7 2.9-1.2-.3-1.5-1.4-1-2.4.6-1.3.2-2.3-.8-3.3C7.2 30 6 27 6 23 6 13.5 14 6 24 6z"/>
+            <circle class="eye eye-sad" cx="19" cy="22" r="2.1"/>
+            <circle class="eye eye-sad" cx="29" cy="22" r="2.1"/>
+            <path class="mouth-sad" d="M18 30c2.5-2.2 9.5-2.2 12 0" />
+          </svg>
+        </div>
+        <h2 class="confirm-title">Delete this recipe?</h2>
+        <p class="confirm-sub">This can't be undone. Any meal plans using it will keep their own copy of the ingredients.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-danger" data-close-modal>Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm clear shopping list -->
+  <div class="modal-overlay" id="modal-confirm-clear">
+    <div class="modal-sheet modal-sheet-small">
+      <div class="modal-handle"></div>
+      <div class="modal-body modal-body-center">
+        <div class="confirm-blob">
+          <svg class="blob-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 6c10 0 18 7.5 18 17 0 4-1.2 7-3.6 9.4-1 1-1.4 2-.8 3.3.5 1 .2 2.1-1 2.4-2.6.7-4.4-1-5.6-2.8-1-1.5-2.6-1.7-4.2-1.1-2.6 1-5.8 1-8.4-.2-1.6-.7-3.1-.4-4 1-1.2 1.9-3 3.6-5.7 2.9-1.2-.3-1.5-1.4-1-2.4.6-1.3.2-2.3-.8-3.3C7.2 30 6 27 6 23 6 13.5 14 6 24 6z"/>
+            <circle class="eye eye-sad" cx="19" cy="22" r="2.1"/>
+            <circle class="eye eye-sad" cx="29" cy="22" r="2.1"/>
+            <path class="mouth-sad" d="M18 30c2.5-2.2 9.5-2.2 12 0" />
+          </svg>
+        </div>
+        <h2 class="confirm-title">Clear the whole list?</h2>
+        <p class="confirm-sub">Every item, ticked or not, will be removed from your shopping list.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-danger" data-close-modal>Clear list</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generate shopping list confirm (wipe / add) -->
+  <div class="modal-overlay" id="modal-shopping-confirm">
+    <div class="modal-sheet modal-sheet-small">
+      <div class="modal-handle"></div>
+      <div class="modal-body modal-body-center">
+        <div class="confirm-blob">
+          <svg class="blob-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 6c10 0 18 7.5 18 17 0 4-1.2 7-3.6 9.4-1 1-1.4 2-.8 3.3.5 1 .2 2.1-1 2.4-2.6.7-4.4-1-5.6-2.8-1-1.5-2.6-1.7-4.2-1.1-2.6 1-5.8 1-8.4-.2-1.6-.7-3.1-.4-4 1-1.2 1.9-3 3.6-5.7 2.9-1.2-.3-1.5-1.4-1-2.4.6-1.3.2-2.3-.8-3.3C7.2 30 6 27 6 23 6 13.5 14 6 24 6z"/>
+            <path class="bite" d="M34 14c2.5 1.8 4 4.4 4 7.3 0 2-.7 3.6-2 5-1.3-1-2-2.6-2-4.3 0-3 .8-5.7 0-8z"/>
+            <circle class="eye" cx="19" cy="21" r="2.1"/>
+            <circle class="eye" cx="29" cy="21" r="2.1"/>
+            <path class="mouth" d="M18 28c2.5 2.2 9.5 2.2 12 0" />
+          </svg>
+        </div>
+        <h2 class="confirm-title">Generate shopping list</h2>
+        <p class="confirm-sub">You already have items on your list. Add this week's ingredients to them, or start fresh?</p>
+      </div>
+      <div class="modal-footer modal-footer-col">
+        <button class="btn btn-primary full" data-close-modal>Add to existing list</button>
+        <button class="btn btn-secondary full" data-close-modal>Wipe and start fresh</button>
+        <button class="btn btn-ghost full" data-close-modal>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit shopping list qty -->
+  <div class="modal-overlay" id="modal-edit-shopping-qty">
+    <div class="modal-sheet modal-sheet-small">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2>Edit quantity</h2>
+        <button class="modal-close" data-close-modal><i class="ic ic-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="field-label">Quantity</p>
+        <div class="qty-row">
+          <input type="text" value="1" class="qty-input" inputmode="decimal">
+          <select class="unit-select">
+            <option selected>g</option>
+            <option>kg</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" data-close-modal>Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add item directly to shopping list -->
+  <div class="modal-overlay" id="modal-add-shopping">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2>Add to shopping list</h2>
+        <button class="modal-close" data-close-modal><i class="ic ic-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Search items</label>
+        <div class="search-row">
+          <i class="ic ic-search"></i>
+          <input type="text" placeholder="Search by name">
+        </div>
+        <div class="pick-list"></div>
+        <div class="servings-field">
+          <label class="field-label">Quantity</label>
+          <div class="qty-row">
+            <input type="text" value="1" class="qty-input" inputmode="decimal">
+            <select class="unit-select">
+              <option>l</option>
+              <option>ml</option>
+              <option>items</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" data-close-modal>Add to list</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share sheet -->
+  <div class="modal-overlay" id="modal-share">
+    <div class="modal-sheet modal-sheet-small">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h2>Share</h2>
+        <button class="modal-close" data-close-modal><i class="ic ic-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="share-preview"></div>
+        <div class="share-grid">
+          <button class="share-btn">
+            <i class="ic ic-whatsapp"></i>
+            <span>WhatsApp</span>
+          </button>
+          <button class="share-btn">
+            <i class="ic ic-messenger"></i>
+            <span>Messenger</span>
+          </button>
+          <button class="share-btn">
+            <i class="ic ic-mail"></i>
+            <span>Email</span>
+          </button>
+          <button class="share-btn">
+            <i class="ic ic-copy"></i>
+            <span>Copy text</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  window.NOM_CONFIG = {
+    wholegrainAccountsUrl: 'https://wholegrainstudios.co.uk/accounts/link'
+  };
+</script>
+<script src="src/main.js"></script>
+</body>
+</html>
